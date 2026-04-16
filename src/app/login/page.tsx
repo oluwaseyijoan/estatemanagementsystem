@@ -100,8 +100,8 @@ export default function LoginPage() {
             <Home className="w-5 h-5 text-green-700" />
             <Shield className="w-3 h-3 text-green-500 absolute -bottom-1 -right-1" />
           </div>
-          <span className="font-semibold text-gray-900">
-            EstateOS
+          <span className="font-semibold text-gray-800">
+            Greenland estate VMS
           </span>
         </div>
 
@@ -132,8 +132,7 @@ export default function LoginPage() {
                 placeholder="Email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full border-b border-gray-300 pl-9 py-2 text-sm outline-none focus:border-green-700 transition"
-              />
+className="w-full border-b border-gray-300 pl-9 py-2 text-sm text-gray-900 placeholder:text-gray-500 outline-none focus:border-green-700 transition"              />
             </div>
 
             {/* password */}
@@ -144,8 +143,7 @@ export default function LoginPage() {
                 placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full border-b border-gray-300 pl-9 py-2 text-sm outline-none focus:border-green-700 transition"
-              />
+className="w-full border-b border-gray-300 pl-9 py-2 text-sm text-gray-900 placeholder:text-gray-500 outline-none focus:border-green-700 transition"              />
             </div>
 
             {/* button */}

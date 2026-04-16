@@ -19,9 +19,11 @@ export default function ResidentPage() {
   const [profile, setProfile] = useState<Profile | null>(null)
   const [visits, setVisits] = useState<VisitRequestWithLog[]>([])
   const [loading, setLoading] = useState(true)
+
   const [visitorName, setVisitorName] = useState('')
   const [visitorPhone, setVisitorPhone] = useState('')
   const [duration, setDuration] = useState('1')
+
   const [generating, setGenerating] = useState(false)
   const [generatedPin, setGeneratedPin] = useState<string | null>(null)
   const [formError, setFormError] = useState('')
@@ -36,10 +38,7 @@ export default function ResidentPage() {
 
     const { data: { user } } = await supabase.auth.getUser()
 
-    if (!user) {
-      router.push('/login')
-      return
-    }
+    if (!user) return router.push('/login')
 
     const { data: profileData } = await supabase
       .from('profiles')
@@ -47,14 +46,10 @@ export default function ResidentPage() {
       .eq('id', user.id)
       .single()
 
-    if (profileData?.role !== 'resident') {
-      router.push('/login')
-      return
-    }
+    if (profileData?.role !== 'resident') return router.push('/login')
 
     setProfile(profileData)
 
-    // fetch visit requests and join visit_logs to get check in/out times
     const { data: visitsData } = await supabase
       .from('visit_requests')
       .select(`
@@ -71,26 +66,22 @@ export default function ResidentPage() {
     setLoading(false)
   }
 
-  function generateRandomPin(): string {
+  function generateRandomPin() {
     return String(Math.floor(100000 + Math.random() * 900000))
   }
 
-  function getExpiryDate(days: string): string {
-    const date = new Date()
-    date.setDate(date.getDate() + parseInt(days))
-    return date.toISOString()
+  function getExpiryDate(days: string) {
+    const d = new Date()
+    d.setDate(d.getDate() + parseInt(days))
+    return d.toISOString()
   }
 
   async function handleGeneratePin() {
     setFormError('')
     setGeneratedPin(null)
 
-    if (!visitorName.trim()) {
-      setFormError('Please enter the visitor name')
-      return
-    }
-    if (!visitorPhone.trim()) {
-      setFormError('Please enter the visitor phone number')
+    if (!visitorName.trim() || !visitorPhone.trim()) {
+      setFormError('Please fill in all fields')
       return
     }
 
@@ -118,239 +109,197 @@ export default function ResidentPage() {
       .single()
 
     if (error) {
-      setFormError('Something went wrong. Please try again.')
+      setFormError('Unable to generate PIN')
       setGenerating(false)
       return
     }
 
-    setGeneratedPin(pin)
     setVisits((prev) => [data as VisitRequestWithLog, ...prev])
+    setGeneratedPin(pin)
     setVisitorName('')
     setVisitorPhone('')
     setDuration('1')
     setGenerating(false)
   }
 
-  async function handleLogout() {
-    await supabase.auth.signOut()
-    router.push('/login')
-  }
-
-  function formatDate(dateString: string) {
-    return new Date(dateString).toLocaleDateString('en-NG', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-    })
-  }
-
-  function formatTime(dateString: string) {
-    return new Date(dateString).toLocaleTimeString('en-NG', {
-      hour: '2-digit',
-      minute: '2-digit',
-    })
-  }
-
-  function getStatusStyle(status: string) {
-    switch (status) {
-      case 'active': return 'bg-green-50 text-green-700 border border-green-200'
-      case 'used': return 'bg-gray-100 text-gray-700 border border-gray-200'
-      case 'expired': return 'bg-red-50 text-red-600 border border-red-200'
-      default: return ''
-    }
-  }
-
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <p className="text-sm text-gray-600">Loading...</p>
+        <p className="text-sm text-gray-700">Loading dashboard...</p>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* header */}
-      <div className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
-        <div>
-          <h1 className="text-base font-medium text-gray-900">Resident portal</h1>
-          <p className="text-xs text-gray-600 mt-0.5">
-            {profile?.full_name} · {profile?.unit_number}
-          </p>
-        </div>
-        <button
-          onClick={handleLogout}
-          className="text-xs text-gray-600 hover:text-gray-900 font-medium cursor-pointer"
-        >
-          Sign out
-        </button>
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-green-100">
+
+      
+
+
+{/* HEADER */}
+<div className="relative bg-gradient-to-r from-green-900 via-green-800 to-green-900 text-white border-b border-green-800">
+
+  <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top_left,_rgba(34,197,94,0.4),transparent_60%)]" />
+
+  <div className="relative px-6 py-4 flex items-center justify-between">
+
+    {/* LEFT */}
+    <div>
+      <div className="flex items-center gap-2">
+        <div className="w-2 h-2 rounded-full bg-green-300 animate-pulse" />
+        <h1 className="text-sm font-semibold tracking-wide">
+          Greenland estate VMS
+        </h1>
       </div>
 
-      {/* tabs */}
+      <p className="text-xs text-green-100 mt-1">
+        Resident Portal · {profile?.unit_number}
+      </p>
+    </div>
+
+    {/* RIGHT */}
+    <div className="hidden md:block text-right">
+      <p className="text-sm font-medium text-white">
+        {profile?.full_name}
+      </p>
+      <p className="text-xs text-green-100">
+        Active resident
+      </p>
+    </div>
+
+    {/* MOBILE SIGN OUT */}
+    <button
+      onClick={() => supabase.auth.signOut().then(() => router.push('/login'))}
+      className="md:hidden text-xs text-green-100 border border-green-700 px-3 py-1.5 rounded-lg"
+    >
+      Sign out
+    </button>
+
+  </div>
+</div>
+
+      {/* TABS */}
       <div className="bg-white border-b border-gray-200 px-6 flex gap-1">
-        {([
-          { key: 'generate', label: 'Generate PIN' },
-          { key: 'history', label: 'Visitor history' },
-        ] as { key: 'generate' | 'history'; label: string }[]).map((t) => (
+        {['generate', 'history'].map((t) => (
           <button
-            key={t.key}
-            onClick={() => setTab(t.key)}
-            className={`px-4 py-3 text-sm border-b-2 -mb-px ${
-              tab === t.key
-                ? 'border-gray-900 font-medium text-gray-900'
-                : 'border-transparent text-gray-600 hover:text-gray-900'
+            key={t}
+            onClick={() => setTab(t as any)}
+            className={`px-4 py-3 text-sm border-b-2 -mb-px capitalize ${
+              tab === t
+                ? 'border-gray-900 text-gray-900 font-medium'
+                : 'border-transparent text-gray-700 hover:text-black'
             }`}
           >
-            {t.label}
+            {t === 'generate' ? 'Generate PIN' : 'Visitor History'}
           </button>
         ))}
       </div>
 
-      <div className="max-w-2xl mx-auto px-6 py-6 flex flex-col gap-4">
+      <div className="max-w-2xl mx-auto px-6 py-6 space-y-4">
 
-        {/* generate pin tab */}
+        {/* GENERATE */}
         {tab === 'generate' && (
-          <div className="bg-white rounded-2xl border border-gray-200 p-6">
-            <h2 className="text-sm font-medium text-gray-900 mb-4">
-              Generate visitor PIN
+          <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+
+            <h2 className="text-sm font-semibold text-gray-900 mb-4">
+              Create Visitor Access
             </h2>
 
             {formError && (
-              <div className="bg-red-50 border border-red-200 text-red-600 text-xs px-4 py-3 rounded-lg mb-4">
+              <div className="mb-4 text-xs text-red-600 bg-red-50 border border-red-200 p-3 rounded-lg">
                 {formError}
               </div>
             )}
 
             {generatedPin && (
-              <div className="bg-green-50 border border-green-200 rounded-xl p-4 mb-4 text-center">
-                <p className="text-xs text-green-700 mb-1 font-medium">
-                  PIN generated — share with your visitor
+              <div className="mb-4 text-center bg-green-50 border border-green-200 rounded-xl p-4">
+                <p className="text-xs text-green-700 font-medium">
+                  Share this PIN
                 </p>
-                <p className="text-4xl font-mono font-medium tracking-widest text-green-800">
+                <p className="text-4xl font-mono tracking-widest text-green-800 mt-1">
                   {generatedPin}
                 </p>
               </div>
             )}
 
-            <div className="flex flex-col gap-3">
-              <div>
-                <label className="text-xs text-gray-600 mb-1 block font-medium">
-                  Visitor name
-                </label>
-                <input
-                  type="text"
-                  value={visitorName}
-                  onChange={(e) => setVisitorName(e.target.value)}
-                  placeholder="e.g. Tunde Adeyemi"
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-gray-400 text-gray-900"
-                />
-              </div>
+            <div className="space-y-3">
 
-              <div>
-                <label className="text-xs text-gray-600 mb-1 block font-medium">
-                  Visitor phone
-                </label>
-                <input
-                  type="tel"
-                  value={visitorPhone}
-                  onChange={(e) => setVisitorPhone(e.target.value)}
-                  placeholder="e.g. 08012345678"
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-gray-400 text-gray-900"
-                />
-              </div>
+              <input
+                value={visitorName}
+                onChange={(e) => setVisitorName(e.target.value)}
+                placeholder="Visitor name"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 outline-none focus:border-gray-900"
+              />
 
-              <div>
-                <label className="text-xs text-gray-600 mb-1 block font-medium">
-                  Valid for
-                </label>
-                <select
-                  value={duration}
-                  onChange={(e) => setDuration(e.target.value)}
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-gray-400 bg-white text-gray-900"
-                >
-                  <option value="1">1 day</option>
-                  <option value="3">3 days</option>
-                  <option value="7">1 week</option>
-                </select>
-              </div>
+              <input
+                value={visitorPhone}
+                onChange={(e) => setVisitorPhone(e.target.value)}
+                placeholder="Visitor phone"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 outline-none focus:border-gray-900"
+              />
+
+              <select
+                value={duration}
+                onChange={(e) => setDuration(e.target.value)}
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900 bg-white outline-none focus:border-gray-900"
+              >
+                <option value="1">1 day</option>
+                <option value="3">3 days</option>
+                <option value="7">1 week</option>
+              </select>
 
               <button
                 onClick={handleGeneratePin}
                 disabled={generating}
-                className="bg-gray-900 text-white rounded-lg py-2 text-sm font-medium hover:bg-gray-700 disabled:opacity-50 mt-1"
+                className="w-full bg-gray-900 text-white rounded-lg py-2 text-sm font-medium hover:bg-gray-800 transition"
               >
                 {generating ? 'Generating...' : 'Generate PIN'}
               </button>
+
             </div>
           </div>
         )}
 
-        {/* visitor history tab */}
+        {/* HISTORY */}
         {tab === 'history' && (
-          <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+          <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden">
+
             {visits.length === 0 ? (
-              <p className="text-sm text-gray-600 text-center py-10">
-                No visitors yet.
+              <p className="text-sm text-gray-700 text-center py-10">
+                No visitor records yet
               </p>
             ) : (
               visits.map((visit) => {
                 const log = visit.visit_logs?.[0]
+
                 return (
                   <div
                     key={visit.id}
-                    className="px-5 py-4 border-b border-gray-100 last:border-0"
+                    className="border-b border-gray-100 last:border-0 p-5"
                   >
-                    <div className="flex items-start justify-between">
-                      <div>
-                        <p className="text-sm font-medium text-gray-900">
-                          {visit.visitor_name}
-                        </p>
-                        <p className="text-xs text-gray-600 mt-0.5">
-                          {visit.visitor_phone}
-                        </p>
-                        <p className="text-xs text-gray-600 mt-0.5">
-                          PIN: <span className="font-mono">{visit.pin_code}</span>
-                          {' · '}expires {formatDate(visit.expires_at)}
-                        </p>
+                    <p className="text-sm font-medium text-gray-900">
+                      {visit.visitor_name}
+                    </p>
 
-                        {/* check in / out times */}
-                        {log ? (
-                          <div className="mt-2 bg-gray-50 rounded-lg px-3 py-2 inline-block">
-                            <p className="text-xs text-gray-700">
-                              Arrived: <span className="font-medium">{formatTime(log.checked_in_at)}</span>
-                              {' · '}{formatDate(log.checked_in_at)}
-                            </p>
-                            {log.checked_out_at ? (
-                              <p className="text-xs text-gray-700 mt-0.5">
-                                Left: <span className="font-medium">{formatTime(log.checked_out_at)}</span>
-                                {' · '}{formatDate(log.checked_out_at)}
-                              </p>
-                            ) : (
-                              <p className="text-xs text-green-700 mt-0.5 font-medium">
-                                Still inside
-                              </p>
-                            )}
-                          </div>
-                        ) : (
-                          visit.status === 'active' && (
-                            <p className="text-xs text-gray-500 mt-1">
-                              Not arrived yet
-                            </p>
-                          )
-                        )}
+                    <p className="text-xs text-gray-700">
+                      {visit.visitor_phone}
+                    </p>
+
+                    <p className="text-xs text-gray-700 mt-1">
+                      PIN: <span className="font-mono">{visit.pin_code}</span>
+                    </p>
+
+                    {log && (
+                      <div className="mt-2 text-xs text-gray-800 bg-gray-50 p-2 rounded-lg inline-block">
+                        {log.checked_out_at ? 'Completed visit' : 'Currently inside'}
                       </div>
-
-                      <span className={`text-xs px-2 py-1 rounded-full shrink-0 ml-3 ${getStatusStyle(visit.status)}`}>
-                        {visit.status}
-                      </span>
-                    </div>
+                    )}
                   </div>
                 )
               })
             )}
           </div>
         )}
-
       </div>
     </div>
   )
