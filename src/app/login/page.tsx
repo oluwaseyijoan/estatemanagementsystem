@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
+import { Shield, Home, Mail, Lock } from 'lucide-react'
 
 export default function LoginPage() {
   const router = useRouter()
@@ -29,93 +30,138 @@ export default function LoginPage() {
       return
     }
 
-    const { data: profile, error: profileError } = await supabase
+    const { data: profile } = await supabase
       .from('profiles')
       .select('role')
       .eq('id', data.user.id)
       .single()
 
-    if (profileError || !profile) {
-      setError('Could not fetch user profile')
+    if (!profile) {
+      setError('Profile error')
       setLoading(false)
       return
     }
 
-    if (profile.role === 'guard') router.push('/guard')
-    else if (profile.role === 'resident') router.push('/resident')
-    else if (profile.role === 'admin') router.push('/admin')
-    else setError('Invalid user role')
+    if (profile.role === 'admin') router.push('/admin')
+    else if (profile.role === 'guard') router.push('/guard')
+    else router.push('/resident')
 
     setLoading(false)
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 px-4">
-      <div className="w-full max-w-sm">
-        {/* Card */}
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
-          {/* Header */}
-          <div className="mb-6">
-            <h1 className="text-2xl font-semibold text-gray-900 tracking-tight">
-              Welcome back
+    <div className="min-h-screen grid md:grid-cols-2 bg-gradient-to-br from-green-50 via-white to-green-100">
+
+      {/* LEFT PANEL (DESKTOP ONLY) */}
+      <div className="hidden md:flex flex-col justify-between p-12 bg-green-900 text-white relative overflow-hidden">
+
+        {/* subtle glow background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-green-800 via-green-900 to-black opacity-90" />
+
+        <div className="relative z-10">
+          {/* upgraded logo */}
+          <div className="flex items-center gap-2">
+            <div className="relative">
+              <Home className="w-6 h-6 text-green-200" />
+              <Shield className="w-4 h-4 text-green-400 absolute -bottom-1 -right-1" />
+            </div>
+            <h1 className="text-3xl font-bold tracking-tight">
+              EstateOS
             </h1>
+          </div>
+
+          <p className="text-sm text-green-200 mt-2">
+            Visitor & security management
+          </p>
+        </div>
+
+        <div className="relative z-10 space-y-4">
+          <p className="text-xl font-medium leading-relaxed">
+            Control access.<br />
+            Track visitors.<br />
+            Secure your estate.
+          </p>
+          <p className="text-sm text-green-300">
+            Built for modern gated communities.
+          </p>
+        </div>
+
+        <p className="relative z-10 text-xs text-green-400">
+          © {new Date().getFullYear()} EstateOS
+        </p>
+      </div>
+
+      {/* RIGHT PANEL (MOBILE + DESKTOP) */}
+      <div className="flex items-center justify-center px-6 py-10">
+
+        {/* mobile header (fixes “empty screen” feel) */}
+        <div className="absolute top-6 left-6 flex items-center gap-2 md:hidden">
+          <div className="relative">
+            <Home className="w-5 h-5 text-green-700" />
+            <Shield className="w-3 h-3 text-green-500 absolute -bottom-1 -right-1" />
+          </div>
+          <span className="font-semibold text-gray-900">
+            EstateOS
+          </span>
+        </div>
+
+        <div className="w-full max-w-sm bg-white/85 backdrop-blur-md rounded-2xl shadow-xl border border-gray-200 p-8">
+
+          <div className="mb-6">
+            <h2 className="text-2xl font-semibold text-gray-900">
+              Sign in
+            </h2>
             <p className="text-sm text-gray-500 mt-1">
-              Sign in to your account
+              Access your dashboard
             </p>
           </div>
 
-          {/* Error */}
           {error && (
-            <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div className="mb-4 text-sm text-red-600 bg-red-50 border border-red-200 px-4 py-2 rounded-lg">
               {error}
             </div>
           )}
 
-          {/* Form */}
-          <div className="flex flex-col gap-4">
-            {/* Email */}
-            <div>
-              <label className="text-xs font-medium text-gray-600 mb-1 block">
-                Email
-              </label>
+          <div className="space-y-4">
+
+            {/* email */}
+            <div className="relative">
+              <Mail className="absolute left-3 top-2.5 w-4 h-4 text-gray-400" />
               <input
                 type="email"
+                placeholder="Email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                className="w-full text-gray-900 border border-gray-300 rounded-lg px-3 py-2 text-sm outline-none transition focus:border-gray-900 focus:ring-1 focus:ring-gray-900"
+                className="w-full border-b border-gray-300 pl-9 py-2 text-sm outline-none focus:border-green-700 transition"
               />
             </div>
 
-            {/* Password */}
-            <div>
-              <label className="text-xs font-medium text-gray-600 mb-1 block">
-                Password
-              </label>
+            {/* password */}
+            <div className="relative">
+              <Lock className="absolute left-3 top-2.5 w-4 h-4 text-gray-400" />
               <input
                 type="password"
+                placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full text-gray-900 border border-gray-300 rounded-lg px-3 py-2 text-sm outline-none transition focus:border-gray-900 focus:ring-1 focus:ring-gray-900"
+                className="w-full border-b border-gray-300 pl-9 py-2 text-sm outline-none focus:border-green-700 transition"
               />
             </div>
 
-            {/* Button */}
+            {/* button */}
             <button
               onClick={handleLogin}
               disabled={loading}
-              className="mt-2 bg-gray-900 text-white rounded-lg py-2.5 text-sm font-medium transition hover:bg-gray-800 active:scale-[0.98] disabled:opacity-50"
+              className="w-full bg-green-700 text-white py-2.5 text-sm font-medium rounded-lg hover:bg-green-800 transition active:scale-[0.98]"
             >
               {loading ? 'Signing in...' : 'Sign in'}
             </button>
           </div>
-        </div>
 
-        {/* Footer */}
-        <p className="text-center text-xs text-gray-400 mt-6">
-          Estate Visitor Management System
-        </p>
+          <p className="text-xs text-gray-400 mt-6 text-center">
+            Secure access only
+          </p>
+        </div>
       </div>
     </div>
   )
