@@ -10,6 +10,8 @@ export default function SetPasswordPage() {
 
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
+  const [showConfirm, setShowConfirm] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [sessionReady, setSessionReady] = useState(false)
@@ -17,15 +19,11 @@ export default function SetPasswordPage() {
 
   useEffect(() => {
     async function handleToken() {
-      console.log('HASH:', window.location.hash)
-      console.log('SEARCH:', window.location.search)
-
       const hash = window.location.hash
       const params = new URLSearchParams(hash.substring(1))
 
       const errorCode = params.get('error_code')
       if (errorCode) {
-        console.error('Token error:', params.get('error_description'))
         setCheckingSession(false)
         return
       }
@@ -40,7 +38,6 @@ export default function SetPasswordPage() {
         })
 
         if (error) {
-          console.error('Session error:', error.message)
           setCheckingSession(false)
           return
         }
@@ -104,7 +101,6 @@ export default function SetPasswordPage() {
           <p className="text-gray-900 font-semibold mb-2">Invalid or expired link</p>
           <p className="text-sm text-gray-700 mb-4">
             This invite link has expired or already been used.
-            Contact your estate admin for a new invite.
           </p>
           <a href="/login" className="text-sm text-gray-900 underline">
             Go to login
@@ -129,30 +125,50 @@ export default function SetPasswordPage() {
         )}
 
         <div className="flex flex-col gap-4">
+          {/* Password */}
           <div>
             <label className="text-xs text-gray-700 mb-1 block font-medium">
               New password
             </label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="min. 6 characters"
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm outline-none focus:border-gray-500"
-            />
+            <div className="relative">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="min. 6 characters"
+                className="w-full border border-gray-300 bg-gray-50 rounded-lg px-3 py-2 pr-12 text-sm outline-none focus:border-black focus:bg-white transition"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-gray-600 hover:text-black"
+              >
+                {showPassword ? 'Hide' : 'Show'}
+              </button>
+            </div>
           </div>
 
+          {/* Confirm Password */}
           <div>
             <label className="text-xs text-gray-700 mb-1 block font-medium">
               Confirm password
             </label>
-            <input
-              type="password"
-              value={confirm}
-              onChange={(e) => setConfirm(e.target.value)}
-              placeholder="repeat password"
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm outline-none focus:border-gray-500"
-            />
+            <div className="relative">
+              <input
+                type={showConfirm ? 'text' : 'password'}
+                value={confirm}
+                onChange={(e) => setConfirm(e.target.value)}
+                placeholder="repeat password"
+                className="w-full border border-gray-300 bg-gray-50 rounded-lg px-3 py-2 pr-12 text-sm outline-none focus:border-black focus:bg-white transition"
+              />
+              <button
+                type="button"
+                onClick={() => setShowConfirm(!showConfirm)}
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-gray-600 hover:text-black"
+              >
+                {showConfirm ? 'Hide' : 'Show'}
+              </button>
+            </div>
           </div>
 
           <button
