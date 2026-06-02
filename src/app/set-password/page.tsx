@@ -136,7 +136,7 @@ export default function SetPasswordPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="min. 6 characters"
-                className="w-full border border-gray-300 bg-gray-50 rounded-lg px-3 py-2 pr-12 text-sm outline-none focus:border-black focus:bg-white transition"
+                className="w-full border border-gray-300 text-black bg-gray-50 rounded-lg px-3 py-2 pr-12 text-sm outline-none focus:border-black focus:bg-white transition"
               />
               <button
                 type="button"
@@ -159,7 +159,7 @@ export default function SetPasswordPage() {
                 value={confirm}
                 onChange={(e) => setConfirm(e.target.value)}
                 placeholder="repeat password"
-                className="w-full border border-gray-300 bg-gray-50 rounded-lg px-3 py-2 pr-12 text-sm outline-none focus:border-black focus:bg-white transition"
+                className="w-full border border-gray-300 text-black bg-gray-50 rounded-lg px-3 py-2 pr-12 text-sm outline-none focus:border-black focus:bg-white transition"
               />
               <button
                 type="button"
