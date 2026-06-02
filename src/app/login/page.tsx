@@ -52,7 +52,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen grid md:grid-cols-2 bg-gradient-to-br from-green-50 via-white to-green-100">
-      {/* LEFT PANEL */}
+      
       <div className="hidden md:flex flex-col justify-between p-12 bg-green-900 text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-green-800 via-green-900 to-black opacity-90" />
 
@@ -88,9 +88,9 @@ export default function LoginPage() {
         </p>
       </div>
 
-      {/* RIGHT PANEL */}
+      
       <div className="flex items-center justify-center px-6 py-10 relative">
-        {/* mobile header */}
+        
         <div className="absolute top-6 left-6 flex items-center gap-2 md:hidden">
           <div className="relative">
             <Home className="w-5 h-5 text-green-700" />
@@ -116,7 +116,7 @@ export default function LoginPage() {
           )}
 
           <div className="space-y-5">
-            {/* email */}
+            
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
               <input
@@ -128,7 +128,7 @@ export default function LoginPage() {
               />
             </div>
 
-            {/* password */}
+            
             <div className="relative">
               <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
 
@@ -149,7 +149,7 @@ export default function LoginPage() {
               </button>
             </div>
 
-            {/* button */}
+             
             <button
               onClick={handleLogin}
               disabled={loading}

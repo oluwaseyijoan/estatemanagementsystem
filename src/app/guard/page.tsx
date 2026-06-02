@@ -26,14 +26,14 @@ export default function GuardPage() {
   const [tab, setTab] = useState<Tab>('verify')
   const [loading, setLoading] = useState(true)
 
-  // verify pin state
+  
   const [pin, setPin] = useState('')
   const [checking, setChecking] = useState(false)
   const [checkError, setCheckError] = useState('')
   const [foundVisit, setFoundVisit] = useState<VisitRequestWithResident | null>(null)
   const [checkedIn, setCheckedIn] = useState(false)
 
-  // inside + log state
+  
   const [insideVisitors, setInsideVisitors] = useState<VisitLogWithDetails[]>([])
   const [todayLog, setTodayLog] = useState<VisitLogWithDetails[]>([])
   const [logLoading, setLogLoading] = useState(false)
@@ -75,7 +75,7 @@ export default function GuardPage() {
   async function loadLog() {
     setLogLoading(true)
 
-    // get start of today
+   
     const todayStart = new Date()
     todayStart.setHours(0, 0, 0, 0)
 
@@ -108,7 +108,7 @@ export default function GuardPage() {
 
     const logs = (data as unknown as VisitLogWithDetails[]) ?? []
 
-    // split into currently inside and full log
+    
     setInsideVisitors(logs.filter(l => !l.checked_out_at))
     setTodayLog(logs)
     setLogLoading(false)
@@ -221,7 +221,7 @@ export default function GuardPage() {
       return
     }
 
-    // refresh the log
+    
     await loadLog()
     setCheckingOut(null)
   }
@@ -255,7 +255,7 @@ export default function GuardPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* header */}
+      
       <div className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
         <div>
           <h1 className="text-base font-medium text-gray-900">Guard station</h1>
@@ -269,7 +269,7 @@ export default function GuardPage() {
         </button>
       </div>
 
-      {/* tabs */}
+      
       <div className="bg-white border-b border-gray-200 px-6 flex gap-1">
         {([
           { key: 'verify', label: 'Verify PIN' },
@@ -292,7 +292,7 @@ export default function GuardPage() {
 
       <div className="max-w-md mx-auto px-6 py-6 flex flex-col gap-4">
 
-        {/* verify pin tab */}
+        
         {tab === 'verify' && (
           <>
             <div className="bg-white rounded-2xl border border-gray-200 p-6">
@@ -320,7 +320,7 @@ export default function GuardPage() {
                 />
               </div>
 
-              {/* numpad */}
+              
               <div className="grid grid-cols-3 gap-2 mb-4">
                 {['1','2','3','4','5','6','7','8','9','','0','⌫'].map((key, i) => (
                   <button
@@ -358,7 +358,7 @@ export default function GuardPage() {
               </button>
             </div>
 
-            {/* error */}
+            
             {checkError && (
               <div className="bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-4 rounded-2xl">
                 <p className="font-medium">Access denied</p>
@@ -366,7 +366,7 @@ export default function GuardPage() {
               </div>
             )}
 
-            {/* visitor found */}
+            
             {foundVisit && !checkedIn && (
               <div className="bg-white rounded-2xl border border-green-300 p-6">
                 <div className="flex items-center gap-2 mb-4">
@@ -404,7 +404,7 @@ export default function GuardPage() {
               </div>
             )}
 
-            {/* checked in confirmation */}
+            
             {checkedIn && (
               <div className="bg-green-50 border border-green-200 rounded-2xl p-6 text-center">
                 <p className="text-3xl mb-2">✓</p>
@@ -422,7 +422,7 @@ export default function GuardPage() {
           </>
         )}
 
-        {/* currently inside tab */}
+        
         {tab === 'inside' && (
           <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
             {logLoading ? (
@@ -461,7 +461,7 @@ export default function GuardPage() {
           </div>
         )}
 
-        {/* today's log tab */}
+        
         {tab === 'log' && (
           <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
             {logLoading ? (

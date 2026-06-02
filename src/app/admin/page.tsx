@@ -103,7 +103,7 @@ export default function AdminPage() {
       .order("checked_in_at", { ascending: false })
       .limit(200);
 
-    // filter by date if set
+  
     if (date) {
       const start = new Date(date);
       start.setHours(0, 0, 0, 0);
@@ -118,7 +118,7 @@ export default function AdminPage() {
 
     let logs = (data ?? []) as any[];
 
-    // filter by street client side since it is on a joined table
+    
     if (street) {
       logs = logs.filter((log) =>
         log.visit_requests?.profiles?.unit_number
@@ -246,7 +246,7 @@ export default function AdminPage() {
 
   return (
     <div className="min-h-screen bg-gray-100">
-      {/* header */}
+      
       <div className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
         <div>
           <h1 className="text-base font-semibold text-gray-900">
@@ -262,7 +262,7 @@ export default function AdminPage() {
         </button>
       </div>
 
-      {/* stats */}
+      
       <div className="max-w-3xl mx-auto px-6 pt-6 grid grid-cols-2 gap-3">
         <div className="bg-white rounded-2xl border border-gray-200 p-4">
           <p className="text-2xl font-semibold text-gray-900">
@@ -279,7 +279,7 @@ export default function AdminPage() {
       </div>
 
       <div className="max-w-3xl mx-auto px-6 py-6">
-        {/* tabs */}
+        
         <div className="flex gap-1 mb-6 border-b border-gray-200">
           {(["residents", "guards", "invite", "log"] as Tab[]).map((t) => (
             <button
@@ -296,7 +296,7 @@ export default function AdminPage() {
           ))}
         </div>
 
-        {/* residents tab */}
+        
         {tab === "residents" && (
           <div className="bg-white rounded-2xl border border-gray-200 divide-y divide-gray-100">
             {residents.length === 0 ? (
@@ -333,7 +333,7 @@ export default function AdminPage() {
           </div>
         )}
 
-        {/* guards tab */}
+        
         {tab === "guards" && (
           <div className="bg-white rounded-2xl border border-gray-200 divide-y divide-gray-100">
             {guards.length === 0 ? (
@@ -370,7 +370,7 @@ export default function AdminPage() {
           </div>
         )}
 
-        {/* invite tab */}
+        
         {tab === "invite" && (
           <div className="bg-white rounded-2xl border border-gray-200 p-6">
             <h2 className="text-sm font-medium text-gray-900 mb-4">
@@ -475,10 +475,10 @@ export default function AdminPage() {
           </div>
         )}
 
-        {/* visit log tab */}
+        
         {tab === "log" && (
           <div className="flex flex-col gap-4">
-            {/* filter bar */}
+            
             <div className="bg-white rounded-2xl border border-gray-200 p-4 flex flex-col gap-3 sm:flex-row sm:items-end">
               <div className="flex-1">
                 <label className="text-xs text-gray-600 mb-1 block font-medium">
@@ -523,7 +523,7 @@ export default function AdminPage() {
               </div>
             </div>
 
-            {/* results */}
+            
             <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
               {logLoading ? (
                 <p className="text-sm text-gray-600 text-center py-10">

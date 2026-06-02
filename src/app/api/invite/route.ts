@@ -8,7 +8,7 @@ const supabaseAdmin = createClient(
 )
 
 export async function POST(request: Request) {
-  // verify the caller is an admin
+  
   const supabase = await createServerClient()
   const { data: { user } } = await supabase.auth.getUser()
 
@@ -28,7 +28,7 @@ export async function POST(request: Request) {
 
   const { email, full_name, role, unit_number } = await request.json()
 
-  // step 1 — send the invite email
+ 
   const { data: inviteData, error: inviteError } =
     await supabaseAdmin.auth.admin.inviteUserByEmail(email, {
       data: { full_name, role, unit_number },
@@ -39,9 +39,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: inviteError.message }, { status: 400 })
   }
 
-  // step 2 — create the profile row immediately using the new user's id
-  // we don't wait for them to click the link — we create it now
-  // so it exists as soon as they log in
+ 
   const { error: profileError } = await supabaseAdmin
     .from('profiles')
     .insert({
@@ -52,8 +50,7 @@ export async function POST(request: Request) {
     })
 
   if (profileError) {
-    // profile creation failed — still return success for the invite
-    // but log the error so you know to manually fix it
+    
     console.error('Profile creation failed:', profileError.message)
     return NextResponse.json({
       success: true,

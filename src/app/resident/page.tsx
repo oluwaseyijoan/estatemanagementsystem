@@ -136,14 +136,14 @@ export default function ResidentPage() {
       
 
 
-{/* HEADER */}
+
 <div className="relative bg-gradient-to-r from-green-900 via-green-800 to-green-900 text-white border-b border-green-800">
 
   <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top_left,_rgba(34,197,94,0.4),transparent_60%)]" />
 
   <div className="relative px-6 py-4 flex items-center justify-between">
 
-    {/* LEFT */}
+   
     <div>
       <div className="flex items-center gap-2">
         <div className="w-2 h-2 rounded-full bg-green-300 animate-pulse" />
@@ -157,7 +157,7 @@ export default function ResidentPage() {
       </p>
     </div>
 
-    {/* RIGHT */}
+    
     <div className="hidden md:block text-right">
       <p className="text-sm font-medium text-white">
         {profile?.full_name}
@@ -167,7 +167,7 @@ export default function ResidentPage() {
       </p>
     </div>
 
-    {/* MOBILE SIGN OUT */}
+    
     <button
       onClick={() => supabase.auth.signOut().then(() => router.push('/login'))}
       className="md:hidden text-xs text-green-100 border border-green-700 px-3 py-1.5 rounded-lg"
@@ -178,7 +178,7 @@ export default function ResidentPage() {
   </div>
 </div>
 
-      {/* TABS */}
+      
       <div className="bg-white border-b border-gray-200 px-6 flex gap-1">
         {['generate', 'history'].map((t) => (
           <button
@@ -197,7 +197,7 @@ export default function ResidentPage() {
 
       <div className="max-w-2xl mx-auto px-6 py-6 space-y-4">
 
-        {/* GENERATE */}
+        
         {tab === 'generate' && (
           <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
 
@@ -260,7 +260,7 @@ export default function ResidentPage() {
           </div>
         )}
 
-        {/* HISTORY */}
+        
         {tab === 'history' && (
           <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden">
 

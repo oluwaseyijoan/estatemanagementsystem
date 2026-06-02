@@ -125,7 +125,7 @@ export default function SetPasswordPage() {
         )}
 
         <div className="flex flex-col gap-4">
-          {/* Password */}
+          
           <div>
             <label className="text-xs text-gray-700 mb-1 block font-medium">
               New password
@@ -148,7 +148,7 @@ export default function SetPasswordPage() {
             </div>
           </div>
 
-          {/* Confirm Password */}
+          
           <div>
             <label className="text-xs text-gray-700 mb-1 block font-medium">
               Confirm password
